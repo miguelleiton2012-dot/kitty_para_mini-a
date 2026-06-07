@@ -1,111 +1,98 @@
-# Hello Kitty Drawing Animation 💖
+// Control de la animación y eventos
+document.addEventListener('DOMContentLoaded', function() {
+    const continueBtn = document.getElementById('continueBtn');
+    const svg = document.querySelector('.hello-kitty-svg');
+    const romanticMessage = document.getElementById('romanticMessage');
+    const typingText = document.getElementById('typingText');
+    
+    // Mostrar el botón exactamente a los 10 segundos desde que carga la página
+    setTimeout(() => {
+        continueBtn.classList.remove('hidden');
+        continueBtn.style.opacity = '1';
+        continueBtn.style.transform = 'translateY(0)';
+        continueBtn.style.transition = 'all 0.8s ease-out';
+        console.log('Botón aparecido a los 10 segundos'); // Debug temporal
+    }, 10000); // 10 segundos exactos
+    
+    // Event listener para el botón de continuar
+    continueBtn.addEventListener('click', function() {
+        // Añadir efecto de clic al botón
+        continueBtn.style.transform = 'scale(0.95)';
+        continueBtn.style.transition = 'transform 0.1s ease';
+        
+        setTimeout(() => {
+            continueBtn.style.transform = 'scale(1)';
+            showRomanticMessage();
+        }, 100);
+    });
+    
+    // Función para mostrar el mensaje romántico
+    function showRomanticMessage() {
+        // Mostrar el modal con animación suave
+        romanticMessage.classList.add('show');
+        
+        // Obtener el texto completo
+        const fullText = typingText.textContent;
+        typingText.textContent = ''; // Limpiar el texto
+        
+        // Crear cursor parpadeante
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        typingText.appendChild(cursor);
+        
+        // Efecto typing letra por letra
+        let charIndex = 0;
+        const typingSpeed = 80; // milisegundos por letra
+        
+        function typeWriter() {
+            if (charIndex < fullText.length) {
+                // Insertar letra antes del cursor
+                const textNode = document.createTextNode(fullText.charAt(charIndex));
+                typingText.insertBefore(textNode, cursor);
+                charIndex++;
+                setTimeout(typeWriter, typingSpeed);
+            } else {
+                // Cuando termina, esperar y mostrar corazones
+                setTimeout(() => {
+                    addDriftToHearts();
+                }, 2000);
+            }
+        }
+        
+        // Iniciar typing después de una pequeña pausa
+        setTimeout(() => {
+            typeWriter();
+        }, 300);
+    }
+    
+    // Función para agregar deriva sutil a los corazones
+    function addDriftToHearts() {
+        const hearts = document.querySelectorAll('.heart');
+        hearts.forEach((heart, index) => {
+            const drift = (Math.random() - 0.5) * 40; // -20px a 20px de deriva
+            heart.style.setProperty('--drift', `${drift}px`);
+        });
+    }
+    
+    // Efectos adicionales en el SVG
+    svg.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.02)';
+        this.style.transition = 'transform 0.3s ease';
+    });
+    
+    svg.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+    });
+    
+    // Detectar cuando se completa la animación
+    setTimeout(() => {
+        document.body.classList.add('animation-complete');
+        // Agregar clase para efectos adicionales si es necesario
+    }, 10000);
+});
 
-Una página web romántica con animación de dibujo SVG de Hello Kitty, optimizada para dispositivos móviles y con efectos interactivos profesionales.
-
-## 🌟 Características
-
-- **Animación SVG progresiva**: Hello Kitty se dibuja línea por línea en 10 segundos
-- **Mensaje romántico**: Efecto de escritura a máquina con texto personalizable
-- **Diseño responsivo**: Optimizado para móviles, tablets y desktop
-- **Efectos interactivos**: Corazones flotantes y animaciones suaves
-- **Experiencia profesional**: Transiciones fluidas y diseño elegante
-
-## 📱 Compatibilidad
-
-- ✅ **Móviles**: iPhone, Android (360px+)
-- ✅ **Tablets**: iPad, Android tablets (768px+)
-- ✅ **Desktop**: Todas las resoluciones modernas
-- ✅ **Navegadores**: Chrome, Firefox, Safari, Edge
-
-## 🚀 Instalación
-
-1. **Descarga los archivos**:
-   - `index.html`
-   - `styles.css`
-   - `script.js`
-
-2. **Abre en navegador**:
-   ```
-   Simplemente abre index.html en cualquier navegador moderno
-   ```
-
-## 📁 Estructura del Proyecto
-
-```
-Hello Kitty/
-│
-├── index.html      # Página principal con SVG integrado
-├── styles.css      # Estilos y animaciones
-├── script.js       # Lógica de interacción
-├── README.md       # Esta documentación
-└── LICENSE         # Licencia del proyecto
-```
-
-## 🎨 Personalización
-
-### Cambiar el mensaje romántico:
-Edita el texto en `index.html`:
-```html
-<div class="romantic-text typing-text" id="typingText">
-    Tu mensaje personalizado aquí...
-</div>
-```
-
-### Ajustar colores:
-Modifica las variables CSS en `styles.css`:
-```css
-:root {
-    --primary-color: #ff69b4;
-    --accent-color: #cc2229;
-    --text-color: #2c3e50;
+// Función para cerrar el mensaje romántico
+function closeMessage() {
+    const romanticMessage = document.getElementById('romanticMessage');
+    romanticMessage.classList.remove('show');
 }
-```
-
-### Modificar timing:
-Cambia el tiempo en `script.js`:
-```javascript
-setTimeout(() => {
-    continueBtn.classList.remove('hidden');
-}, 10000); // Cambiar 10000 (10 segundos)
-```
-
-## 🔧 Características Técnicas
-
-- **SVG optimizado**: Dibujo vectorial escalable sin pérdida de calidad
-- **CSS3 animations**: Animaciones fluidas con `stroke-dasharray`
-- **ES6+ JavaScript**: Código moderno y optimizado
-- **Google Fonts**: Tipografías profesionales (Poppins, Dancing Script)
-- **Mobile-first**: Diseño pensado primero para móviles
-
-## 📖 Uso
-
-1. **Carga la página** → La animación inicia automáticamente
-2. **Espera 10 segundos** → Aparece el botón "Continuar"
-3. **Haz clic** → Se muestra el mensaje romántico con efectos
-4. **Disfruta** → Corazones flotantes y texto animado
-
-## 🐛 Solución de Problemas
-
-### El texto se ve muy pequeño en móvil:
-- El CSS incluye optimizaciones específicas para móviles
-- Si persiste, verifica que tu navegador permita zoom
-
-### La animación no se ve completa:
-- Asegúrate de tener conexión a internet (para las fuentes)
-- Actualiza el navegador a una versión moderna
-
-### El botón no aparece:
-- Espera exactamente 10 segundos desde la carga
-- Revisa que JavaScript esté habilitado
-
-## 💝 Mensaje del Desarrollador
-
-Esta página fue creada con amor para celebrar momentos especiales. Cada línea de código está pensada para crear una experiencia mágica y memorable.
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
-
----
-
-*Hecho con 💖 para crear momentos especiales*
